@@ -118,12 +118,27 @@ class DefaultController extends AbstractController
 
 
         $symbols = 1;
+        $fix = 0;
         foreach ($sections as $section) {
 
             //echo $section->getTitle()."<br/>";
 
             foreach ($section->getSections() as $subsection) {
-                    
+                   
+                //Правки
+                /*
+                $text = $subsection->getText();
+                $count = mb_substr_count($text, ' - ');
+                $count2 = mb_substr_count($text, ' – ');
+                if($count > 0) {
+                  echo $subsection->getTitle().':'.$count." ($count2)<br/>\n";
+                  $fix++;
+                  $text = str_replace(' - ', ' – ', $text);
+                  $subsection->setText($text);
+                };
+                */
+
+
                 $url = $urls[$subsection->getTitle()] ?? null;
                 //echo $subsection->getTitle()." -> $url<br/>";
 
@@ -142,7 +157,8 @@ class DefaultController extends AbstractController
             }   
         }
         $em->flush();
-        //die();
+
+        if($fix > 0) die();
 
         //Вывод всей книги
         if($action == 'book') {
