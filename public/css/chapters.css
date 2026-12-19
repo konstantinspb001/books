@@ -2,6 +2,12 @@
    CHAPTERS.CSS — Chapter tree & list styles
    ============================================ */
 
+.locale-switch {
+    display: inline-flex;
+    gap: 4px;
+    margin-left: 4px;
+}
+
 .chapters-layout {
     display: grid;
     grid-template-columns: 25% 1fr;

@@ -19,7 +19,7 @@
             <div class="page-header-top">
                 <div>
                     <h1 class="page-title">
-                        <a href="{{ path('section', { 'id': section.id })}}">{{section.title}}</a> > ✏️ редактирование
+                        <a href="{{ path('section', { 'id': section.id })}}{% if locale != 'ru' %}?locale={{ locale }}{% endif %}">{{section.title}}</a> > ✏️ редактирование
                     </h1>
                     {# <p class="page-subtitle">Глава 7, Раздел 2 — Первая волна</p> #}
                 </div>
@@ -28,7 +28,7 @@
                         <span class="autosave-dot"></span>
                         Автосохранение
                     </div>
-                    <a href="{{ path('section', { 'id': section.id })}}" class="btn btn-secondary">👁️ Просмотр</a>
+                    <a href="{{ path('section', { 'id': section.id })}}{% if locale != 'ru' %}?locale={{ locale }}{% endif %}" class="btn btn-secondary">👁️ Просмотр</a>
                     <button class="btn btn-success">💾 Сохранить</button>
                 </div>
             </div>

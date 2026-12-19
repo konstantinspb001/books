@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="{{ locale|default(app.request.query.get('locale')) == 'en' ? 'en' : 'ru' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,7 +17,7 @@
     <!-- SIDEBAR (same as index.html) -->
     <aside class="sidebar">
         <div class="sidebar-header">
-            <a href="/" class="sidebar-logo">
+            <a href="/{% if locale|default(app.request.query.get('locale')) and locale|default(app.request.query.get('locale')) != 'ru' %}?locale={{ locale|default(app.request.query.get('locale')) }}{% endif %}" class="sidebar-logo">
                 <div class="sidebar-logo-icon">📖</div>
                 <div>
                     <div class="sidebar-logo-text">BookAi</div>
@@ -28,7 +28,7 @@
         <nav class="sidebar-nav">
             <div class="nav-section">
                 <div class="nav-section-title">Основное</div>
-                <a href="/" class="nav-item active"><span class="nav-item-icon">📑</span> Главы и разделы </a>
+                <a href="/{% if locale|default(app.request.query.get('locale')) and locale|default(app.request.query.get('locale')) != 'ru' %}?locale={{ locale|default(app.request.query.get('locale')) }}{% endif %}" class="nav-item active"><span class="nav-item-icon">📑</span> Главы и разделы </a>
                 <a href="editor.html" class="nav-item"><span class="nav-item-icon">✏️</span> Редактор</a>
                  <a href="/agents" class="nav-item"><span class="nav-item-icon">🤖</span> Соавторы (ИИ) <span class="nav-item-badge">5</span></a>
                 <a href="/dashbord" class="nav-item"><span class="nav-item-icon">🏠</span> Дашборд</a>

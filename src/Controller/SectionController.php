@@ -10,6 +10,7 @@ use App\Entity\Section\Section;
 use App\Entity\Section\SectionArchive;
 use App\Entity\Section\SectionRecommendation;
 use App\Service\Markdown;
+use App\Service\SectionLocale;
 
 
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
@@ -22,11 +23,16 @@ class SectionController extends AbstractController
 {
     
     //Страница раздела
-    public function section($id, Markdown $markdownService)
+    public function section($id, Markdown $markdownService, SectionLocale $sectionLocale)
     {
         $em = $this->getDoctrine()->getManager();
         $sectionRepository = $this->getDoctrine() ->getRepository(Section::class);
+        $locale = $sectionLocale->current();
+        $sectionLocale->ensure($locale);
         $section = $sectionRepository ->findOneBy(['id' => $id]);
+        $section = $sectionLocale->forLocale($section, $locale);
+        $id = $section->getId();
+        $localeQuery = $sectionLocale->query($locale);
         $date = date('d.m.Y');
     	$markdown = '';
         $filesystem = new Filesystem();
@@ -35,7 +41,7 @@ class SectionController extends AbstractController
   
             foreach ($section->getSections() as $subSection) {
                 $title = str_replace("\n", '', $subSection->getTitle());
-                $markdown .= '#'.$title.'<a href="/section_red/'.$subSection->getId().'" style="font-size:21px;"> ✏️ </a>'."\n";
+                $markdown .= '#'.$title.'<a href="/section_red/'.$subSection->getId().$localeQuery.'" style="font-size:21px;"> ✏️ </a>'."\n";
 
                 //Один раз правим markdown
                 /*
@@ -144,6 +150,7 @@ class SectionController extends AbstractController
             'ideasLink' => $ideasLink,
             'recommendations' => $recommendations,
             'recommendation' => $recommendation,
+            'locale' => $locale,
         ));
 
 
@@ -151,15 +158,18 @@ class SectionController extends AbstractController
     }
 
     
-    public function edite($id)
+    public function edite($id, SectionLocale $sectionLocale)
     {
 
         $sectionRepository = $this->getDoctrine() ->getRepository(Section::class);
+        $locale = $sectionLocale->current();
+        $sectionLocale->ensure($locale);
         $section = $sectionRepository ->findOneBy(['id' => $id]);
-        
+        $section = $sectionLocale->forLocale($section, $locale);
 
         return $this->render('edite.html.twig', array(
-            'section' => $section
+            'section' => $section,
+            'locale' => $locale,
         ));
 
 

@@ -13,8 +13,8 @@ class PdfController extends AbstractController
     {
         $em = $this->getDoctrine()->getManager();
         $query = $em->createQuery(
-            'SELECT s FROM App\Entity\Section\Section s WHERE s.parent IS NULL ORDER BY s.sort DESC'
-        )->setMaxResults(1000);
+            'SELECT s FROM App\Entity\Section\Section s WHERE s.parent IS NULL AND (s.locale = :ru OR s.locale IS NULL) ORDER BY s.sort DESC'
+        )->setParameter('ru', Section::LOCALE_RU)->setMaxResults(1000);
         $sections = $query->getResult();
 
         try {

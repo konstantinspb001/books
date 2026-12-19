@@ -20,6 +20,9 @@ class Section
     const STATYS_ARCHIVE = 'archive';//архивирован/удалён из книги
     const STATYS_EDIT = 'edit'; //требует правок/доработки
 
+    const LOCALE_RU = 'ru';
+    const LOCALES = ['ru', 'en'];
+
     /**
      * @ORM\Id()
      * @ORM\GeneratedValue()
@@ -105,11 +108,25 @@ class Section
     /**
      * @ORM\Column(type="string", length=150, nullable=true)
      */
-    private $url;    
+    private $url;
+
+    /**
+     * @ORM\Column(type="string", length=5, nullable=true, options={"default": "ru"})
+     */
+    private $locale = self::LOCALE_RU;
+
+    /**
+     * Исходная глава на русском, от которой сделан перевод.
+     *
+     * @ORM\ManyToOne(targetEntity=Section::class)
+     * @ORM\JoinColumn(name="source_id", referencedColumnName="id", nullable=true, onDelete="SET NULL")
+     */
+    private $source;
 
     public function __construct()
     {
         $this->status = self::STATYS_ACTIVE;
+        $this->locale = self::LOCALE_RU;
         $this->sections = new ArrayCollection();
         $this->sectionArchives = new ArrayCollection();
         $this->recommendations = new ArrayCollection();
@@ -423,5 +440,28 @@ class Section
         return $this;
     }
 
+    public function getLocale(): string
+    {
+        return $this->locale ?: self::LOCALE_RU;
+    }
+
+    public function setLocale(?string $locale): self
+    {
+        $this->locale = $locale ?: self::LOCALE_RU;
+
+        return $this;
+    }
+
+    public function getSource(): ?self
+    {
+        return $this->source;
+    }
+
+    public function setSource(?self $source): self
+    {
+        $this->source = $source;
+
+        return $this;
+    }
 
 }

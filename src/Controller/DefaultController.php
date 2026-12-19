@@ -9,19 +9,28 @@ use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use App\Entity\Section\Section;
+use App\Service\SectionLocale;
 
 class DefaultController extends AbstractController
 {
     
 
-    public function index()
+    public function index(SectionLocale $sectionLocale)
     {
         $em = $this->getDoctrine()->getManager();
-    	$action = $_GET['action'] ?? null;   
+    	$action = $_GET['action'] ?? null;
+        $locale = $sectionLocale->current();
+        $sectionLocale->ensure($locale);
 
         $query = $em->createQuery(
-            'SELECT s FROM App\Entity\Section\Section s WHERE s.parent IS NULL ORDER BY s.sort DESC'
-        )->setMaxResults(1000);
+            'SELECT s FROM App\Entity\Section\Section s
+             WHERE s.parent IS NULL
+               AND (s.locale = :locale OR (:locale = :ru AND s.locale IS NULL))
+             ORDER BY s.sort DESC'
+        )
+            ->setParameter('locale', $locale)
+            ->setParameter('ru', Section::LOCALE_RU)
+            ->setMaxResults(1000);
         $sections = $query->getResult();
 
 
@@ -305,7 +314,9 @@ try {
 
 
         return $this->render('index.html.twig', array(
-            'sections' => $sections
+            'sections' => $sections,
+            'locale' => $locale,
+            'locales' => Section::LOCALES,
         ));
     }
 
