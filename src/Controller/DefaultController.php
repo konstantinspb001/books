@@ -19,6 +19,11 @@ class DefaultController extends AbstractController
     {
         $em = $this->getDoctrine()->getManager();
     	$action = $_GET['action'] ?? null;
+
+        if ($action == 'structure') {
+            $this->printStructure($em);
+        }
+
         $locale = $sectionLocale->current();
         $sectionLocale->ensure($locale);
 
@@ -173,6 +178,7 @@ class DefaultController extends AbstractController
         if($action == 'book') {
             $book = '#Сетевая диаспора'."\n";
             foreach ($sections as $section) {
+               if($section->getStatus() == 'archive') continue;
                 $book .= '##'.$section->getTitle()."\n";
                 foreach ($section->getSections() as $subsection) {
                     if($subsection->getStatus() == 'archive') continue;
@@ -320,5 +326,81 @@ try {
         ));
     }
 
-   
+    private function printStructure($em)
+    {
+        $sections = $em->createQuery(
+            'SELECT s FROM App\Entity\Section\Section s
+             WHERE s.locale = :ru OR s.locale IS NULL
+             ORDER BY s.sort DESC, s.id ASC'
+        )
+            ->setParameter('ru', Section::LOCALE_RU)
+            ->getResult();
+
+        $translations = $em->createQuery(
+            'SELECT s FROM App\Entity\Section\Section s
+             WHERE s.source IS NOT NULL'
+        )->getResult();
+
+        $titles = [];
+        foreach ($translations as $translation) {
+            $source = $translation->getSource();
+            if (!$source) {
+                continue;
+            }
+            $titles[$source->getId()][$translation->getLocale()] = $translation->getTitle();
+        }
+
+        $locales = array_values(array_diff(Section::LOCALES, [Section::LOCALE_RU]));
+        $chapters = [];
+        $byParent = [];
+
+        foreach ($sections as $section) {
+            if ($section->getStatus() == Section::STATYS_ARCHIVE) {
+                continue;
+            }
+
+            $item = $this->structureItem($section, $locales, $titles);
+            $parent = $section->getParent();
+
+            if (!$parent) {
+                $item['sections'] = [];
+                $chapters[$section->getId()] = $item;
+                continue;
+            }
+
+            if ($parent->getStatus() == Section::STATYS_ARCHIVE) {
+                continue;
+            }
+
+            $byParent[$parent->getId()][] = $item;
+        }
+
+        $result = [];
+        foreach ($chapters as $id => $chapter) {
+            $chapter['sections'] = $byParent[$id] ?? [];
+            $result[] = $chapter;
+        }
+
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+        die();
+    }
+
+    private function structureItem(Section $section, array $locales, array $titles)
+    {
+        $translations = [];
+        foreach ($locales as $locale) {
+            $title = $titles[$section->getId()][$locale] ?? null;
+            $translations[$locale] = $title !== '' ? $title : null;
+        }
+
+        return [
+            'id' => $section->getId(),
+            'title' => $section->getTitle(),
+            'url' => $section->getUrl(),
+            'status' => $section->getStatus(),
+            'translations' => $translations,
+        ];
+    }
+
 }

@@ -27,6 +27,7 @@
                     <a href="/?action=book{% if locale != 'ru' %}&locale={{ locale }}{% endif %}" target="_blank" class="btn btn-secondary">📒 Вся книга</a>
                     <a href="/?action=sammari" target="_blank" class="btn btn-secondary">📄 Саммари</a>
                     <a href="/book_pdf" target="_blank" class="btn btn-secondary">📄  .PDF</a>
+                    <a href="/?action=structure" target="_blank" class="btn btn-secondary">Структура</a>
                     <div class="locale-switch">
                         {% for item in locales %}
                             <a href="{{ item == 'ru' ? '/' : '/?locale=' ~ item }}" class="btn btn-sm {{ locale == item ? 'btn-primary' : 'btn-secondary' }}">{{ item|upper }}</a>
