@@ -63,16 +63,18 @@
                         {% set count = 1 %}
                         {% for section in sections %}
                         <li class="tree-chapter">
-                            <div class="tree-chapter-header active">
+                            <div class="tree-chapter-header active{% if section.sourceNewer %} source-updated{% endif %}">
                                 <span class="tree-toggle expanded">▶</span>
                                 <span class="tree-chapter-num">{{count}}</span>
+                                {% if section.sourceNewer %}<span class="source-updated-icon" title="Оригинал изменён позже">✏️</span>{% endif %}
                                 {{section.title}}
                             </div>
                             <ul class="tree-sections">
                                 {% for subSection in section.sections %}
                                     {% if subSection.status != 'archive' %} 
                                         <li>
-                                        <a href="{{ path('section', { 'id': subSection.id })}}{% if locale != 'ru' %}?locale={{ locale }}{% endif %}" class="tree-section-link">
+                                        <a href="{{ path('section', { 'id': subSection.id })}}{% if locale != 'ru' %}?locale={{ locale }}{% endif %}" class="tree-section-link{% if subSection.sourceNewer %} source-updated{% endif %}">
+                                            {% if subSection.sourceNewer %}<span class="source-updated-icon" title="Оригинал изменён позже">✏️</span>{% endif %}
                                             {{subSection.title}}
                                             <span class="tree-section-page"><span style="opacity:0.3;">стр.</span> 
                                             {{subSection.pagesSum}}
@@ -131,14 +133,14 @@
                     {% set count = 1 %}
                     {% for section in sections %}
                     <!-- Chapter 1 -->
-                    <div class="chapter-card">
+                    <div class="chapter-card{% if section.sourceNewer %} source-updated{% endif %}">
 
                        
                         <div class="chapter-card-header">
                             <div class="chapter-card-info">
                                 {# <div class="chapter-card-num">Глава 1</div> #}
                                 <h2 class="chapter-card-title">
-                                    <a href="{{ path('section', { 'id': section.id })}}{% if locale != 'ru' %}?locale={{ locale }}{% endif %}">{{section.title}}</a>
+                                    <a href="{{ path('section', { 'id': section.id })}}{% if locale != 'ru' %}?locale={{ locale }}{% endif %}">{% if section.sourceNewer %}<span class="source-updated-icon" title="Оригинал изменён позже">✏️</span> {% endif %}{{section.title}}</a>
                                 </h2>
                                 {# <p class="chapter-card-desc">Главный герой просыпается в незнакомом мире и обнаруживает свои способности. Первые шаги в новой реальности...</p> #}
                             </div>
@@ -177,7 +179,7 @@
                             {% for subSection in section.sections %}
 
 
-                                <div class="section-item" style="{% if subSection.words < 2 %}background: #dcfce7;{% endif %}{% if subSection.status == 'archive' %} opacity:0.5; padding: 0px;text-decoration: line-through;{% endif %}">
+                                <div class="section-item{% if subSection.sourceNewer %} source-updated{% endif %}" style="{% if subSection.sourceNewer %}background: #fff4d6;{% elseif subSection.words < 2 %}background: #dcfce7;{% endif %}{% if subSection.status == 'archive' %} opacity:0.5; padding: 0px;text-decoration: line-through;{% endif %}">
                                     {# <div class="section-status-dot done"></div> #}
                                     <span class="section-num">
                                         {% if subSection.status != 'archive' %}
@@ -186,7 +188,7 @@
                                     </span>
                                     <div class="section-info" style="">
                                         <a href="{{ path('section', { 'id': subSection.id })}}{% if locale != 'ru' %}?locale={{ locale }}{% endif %}" class="section-title-link">
-                                            <span class="section-title-text">{{subSection.title}}</span>
+                                            <span class="section-title-text">{% if subSection.sourceNewer %}<span class="source-updated-icon" title="Оригинал изменён позже">✏️</span> {% endif %}{{subSection.title}}</span>
                                             <span class="section-meta-inline">
                                                 <span class="section-page">{{subSection.pages}} 📄</span>
                                                 <span class="section-separator">·</span>

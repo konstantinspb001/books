@@ -89,6 +89,47 @@ class SectionLocale
         if ($created) {
             $this->em->flush();
         }
+
+        $this->syncFromSource($locale);
+    }
+
+    private function syncFromSource(string $locale): void
+    {
+        $translations = $this->em->createQuery(
+            'SELECT s FROM App\Entity\Section\Section s
+             WHERE s.locale = :locale
+               AND s.source IS NOT NULL'
+        )
+            ->setParameter('locale', $locale)
+            ->getResult();
+
+        $changed = false;
+
+        foreach ($translations as $translation) {
+            $source = $translation->getSource();
+            if (!$source) {
+                continue;
+            }
+
+            if ($translation->getStatus() !== $source->getStatus()) {
+                $translation->setStatus($source->getStatus());
+                $changed = true;
+            }
+
+            if ($translation->getUrl() !== $source->getUrl()) {
+                $translation->setUrl($source->getUrl());
+                $changed = true;
+            }
+
+            if ($translation->getSort() !== $source->getSort()) {
+                $translation->setSort($source->getSort());
+                $changed = true;
+            }
+        }
+
+        if ($changed) {
+            $this->em->flush();
+        }
     }
 
     public function forLocale(?Section $section, string $locale): ?Section

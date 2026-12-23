@@ -42,7 +42,12 @@
 
 
                 <div class="chapter-meta">
-                    {# <div class="chapter-meta-num">Глава 7 · Раздел 2</div> #}
+                    <div class="chapter-meta-num">
+                        {{ locale|upper }}
+                        {% if section.source %}
+                            · <a href="/section/{{ section.source.id }}">Оригинал: {{ section.source.title }}</a>
+                        {% endif %}
+                    </div>
                     <h2 class="chapter-meta-title">
                         {{section.title}}
                         {% if archive %} [архив] {% endif %}

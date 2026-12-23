@@ -464,4 +464,17 @@ class Section
         return $this;
     }
 
+    public function isSourceNewer(): bool
+    {
+        if (!$this->source || !$this->source->getChangetAt()) {
+            return false;
+        }
+
+        if (!$this->changetAt) {
+            return true;
+        }
+
+        return $this->source->getChangetAt() > $this->changetAt;
+    }
+
 }
