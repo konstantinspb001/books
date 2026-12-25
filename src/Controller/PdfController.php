@@ -30,11 +30,11 @@ class PdfController extends AbstractController
 
             ]);
 
-            $mpdf->SetAuthor('diaspora.su');
+            $mpdf->SetAuthor('networkdiaspora.com');
             $mpdf->SetTitle('Сетевая диаспора');
-            $mpdf->SetSubject('diaspora.su');
-            $mpdf->SetKeywords('diaspora.su, Сетевая диаспора, copyright '.date('Y'));
-            $mpdf->SetCreator('diaspora.su');
+            $mpdf->SetSubject('networkdiaspora.com');
+            $mpdf->SetKeywords('networkdiaspora.com, Сетевая диаспора, copyright '.date('Y'));
+            $mpdf->SetCreator('networkdiaspora.com');
 
             // === ОБЛОЖКА ===
             $mpdf->AddPageByArray([
@@ -78,17 +78,17 @@ class PdfController extends AbstractController
             /*
             $mpdf->WriteHTML('
                 <div style="text-align:center; padding-top:250px; font-size:11pt; color:#444; line-height:1.6;">
-                    © diaspora.su, '.date('Y').'<br>
+                    © NetworkDiaspora.com, '.date('Y').'<br>
                     Все права защищены.<br>
                     Никакая часть данного издания не может быть воспроизведена<br>
                     без разрешения правообладателя.<br><br>
-                    Сайт: diaspora.su<br>
+                    Сайт: NetworkDiaspora.com<br>
                     Версия документа: v1.0 · '.date('d-m-Y').'
                 </div>
             ');*/
             $mpdf->WriteHTML('
                 <div style="text-align:center; padding-top:250px; font-size:11pt; color:#444; line-height:1.6;">
-                    © diaspora.su, '.date('Y').'
+                    © NetworkDiaspora.com, '.date('Y').'
                     <br><br>
                     Эта работа распространяется по лицензии<br>
                     Creative Commons Attribution-NonCommercial-NoDerivatives 4.0<br>
@@ -98,7 +98,7 @@ class PdfController extends AbstractController
                     в любом формате при условии указания автора/источника, без изменений<br>
                     и без использования в коммерческих целях.<br>
                     <br>
-                    Сайт: diaspora.su<br>
+                    Сайт: NetworkDiaspora.com<br>
                     Версия документа: v1.0 · '.date('d-m-Y').'
                 </div>
             ');
